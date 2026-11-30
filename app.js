@@ -819,7 +819,7 @@ document.addEventListener('click', (e) => {
 });
 // Page title and description per section (search engines and browser tabs).
 function setMeta(title, desc) {
-  document.title = title ? title + ' — Рунетлекс Бенчмарк' : 'Рунетлекс Бенчмарк';
+  document.title = title ? title + ' — Рунетлекс Бенчмарк' : 'Рунетлекс Бенчмарк — оценка юридических ИИ-сервисов от Рунетлекс Академии';
   const m = document.querySelector('meta[name="description"]'); if (m && desc) m.setAttribute('content', desc);
   const c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', 'https://benchmark.runetlex-academy.ru' + location.pathname);
 }
@@ -828,7 +828,7 @@ function pageMeta(p) {
   if (p[0] === 'service' && byId(p[1])) { const s = byId(p[1]); const st = ST[s.id]; setMeta(s.name, s.tested && st ? `${s.name}: решено ${st.solved} из ${D.tasks.length} задач, полнота ответов ${pct(st.pts)}. Результаты по отраслям права и ответы на каждую задачу.` : `${s.name} в каталоге юридических ИИ-сервисов Рунетлекс Бенчмарка.`); return; }
   if (p[0] === 'task' && task(p[1])) { const t = task(p[1]); setMeta(t.title, `Задача бенчмарка «${t.title}» (${D.short[t.area]}): ответы ${tested.length} юридических ИИ-сервисов и оценки по критериям.`); return; }
   if (T[p[0]]) { setMeta(T[p[0]][0], T[p[0]][1]); return; }
-  setMeta('', 'Оценка юридических ИИ-сервисов: 31 сервис, 52 задачи по пяти отраслям права, 28 экспертов. Результаты, номинации и методология.');
+  setMeta('', 'Бенчмарк Рунетлекс Академии: 31 юридический ИИ-сервис, 52 задачи по пяти отраслям права, 28 экспертов. Результаты, номинации и методология.');
 }
 function render(preserve) {
   const keepY = window.scrollY;

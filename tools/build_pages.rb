@@ -11,6 +11,7 @@ require 'fileutils'
 
 SITE = 'https://benchmark.runetlex-academy.ru'
 BRAND = 'Рунетлекс Бенчмарк'
+HOME_TITLE = 'Рунетлекс Бенчмарк — оценка юридических ИИ-сервисов от Рунетлекс Академии'
 results_path = ARGV[0] || 'results.json'
 d = JSON.parse(File.read('data.json'))
 r = JSON.parse(File.read(results_path))
@@ -33,7 +34,7 @@ experts = (d['experts'] || []).reject { |e| e['hidden'] }
 n_tasks = tasks.size
 
 page = lambda do |path, title, desc, body|
-  full = title.to_s.empty? ? BRAND : "#{title} — #{BRAND}"
+  full = title.to_s.empty? ? HOME_TITLE : "#{title} — #{BRAND}"
   url = SITE + path
   html = tpl.dup
   html.sub!(%r{<title>.*?</title>}m) { "<title>#{h[full]}</title>" }
@@ -54,7 +55,7 @@ nav = '<nav>' + nav_links.map { |p, n| %(<a href="#{p}">#{h[n]}</a>) }.join(' ·
 svc_link = ->(s) { %(<a href="/service/#{s['id']}/">#{h[s['name']]}</a>) }
 urls = []
 
-home_desc = "Оценка юридических ИИ-сервисов: #{tested.size} сервис, #{n_tasks} задачи по пяти отраслям права, #{experts.size} экспертов. Результаты, номинации и методология."
+home_desc = "Бенчмарк Рунетлекс Академии: #{tested.size} юридический ИИ-сервис, #{n_tasks} задачи по пяти отраслям права, #{experts.size} экспертов. Результаты, номинации и методология."
 ranked = tested.sort_by { |s| [-s['solved'], -s['pct']] }
 urls << page.call('/', '', home_desc, "#{nav}<h1>#{BRAND}</h1><p>Оценка юридических ИИ-сервисов. #{h[home_desc]}</p><h2>Результаты</h2><ol>" +
   ranked.map { |s| "<li>#{svc_link[s]}: решено #{s['solved']} из #{n_tasks}, полнота ответов #{s['pct']}%</li>" }.join + '</ol>')
