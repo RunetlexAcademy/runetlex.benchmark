@@ -41,18 +41,6 @@
  ],
  "services": [
   {
-   "id": "S001",
-   "pkg": "free",
-   "tested": false,
-   "testedAt": "",
-   "name": "AI Эксперты",
-   "site": "expai.pro",
-   "line": "Нейросетевые ассистенты для вашего бизнеса",
-   "skills": [
-    "Ответ на правовой вопрос"
-   ]
-  },
-  {
    "id": "S002",
    "pkg": "free",
    "tested": true,
