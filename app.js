@@ -313,7 +313,7 @@ function pkgBlocks(s, lvl) {
   const desc = lvl >= 2 ? vf(s.full || s.short, '[Полное описание сервиса от вендора: что делает, для кого, чем отличается.]') : vf(s.short, '[Краткое описание сервиса от вендора, два-три предложения.]');
   const promo = s.promo || PREVIEW ? `<p><a href="${url(site1(s.site))}" target="_blank" rel="noopener">Перейти на сайт</a>, промокод <b>${vf(s.promo, '[XXXX]')}</b></p>` : '';
   const contact = lvl >= 2 ? vf(s.contact, '[имя, должность, почта или телефон]') : '';
-  let out = contact ? `<div class="buy"><p class="buy-h">Контакт для закупки</p><p class="pre">${linkify(contact)}</p></div>` : '';
+  let out = contact ? `<div class="buy"><p class="buy-h">Контакт для связи</p><p class="pre">${linkify(contact)}</p></div>` : '';
   out += box('Описание', (desc ? `<p class="pre">${desc}</p>` : '') + promo);
   if (lvl >= 2) {
     const how = vf(s.how, '[Развёрнутый текст вендора с примерами решения задач.]');
